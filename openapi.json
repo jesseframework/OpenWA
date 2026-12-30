@@ -19639,6 +19639,11 @@
             "type": "boolean",
             "description": "Whether the key is restricted to selected sessions; present only when valid.",
             "example": false
+          },
+          "tenant": {
+            "type": "boolean",
+            "description": "Whether the key is tenant-confined (belongs to a tenant). A tenant key reads as scoped but may still create and manage its own tenant’s sessions; present only when valid.",
+            "example": false
           }
         },
         "required": [

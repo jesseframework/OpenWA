@@ -185,6 +185,14 @@ export class ValidateApiKeyResponseDto {
     example: false,
   })
   scoped?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'Whether the key is tenant-confined (belongs to a tenant). A tenant key reads as scoped but may ' +
+      'still create and manage its own tenant\u2019s sessions; present only when valid.',
+    example: false,
+  })
+  tenant?: boolean;
 }
 
 export class UpdateApiKeyDto {

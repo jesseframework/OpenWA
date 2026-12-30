@@ -39,6 +39,8 @@ function renderSidebar(activeTab: ChatsTab, asked: ChatsTab[]) {
     setEngineType: noop,
     scoped: false,
     setScoped: noop,
+    tenant: false,
+    setTenant: noop,
   };
   const query = { isLoading: false, error: null, data: [] } as unknown as UseQueryResult<Channel[], Error>;
   return rtl.render(

@@ -70,6 +70,8 @@ before(async () => {
     setEngineType: () => undefined,
     scoped: false,
     setScoped: () => undefined,
+    tenant: false,
+    setTenant: () => undefined,
   });
   render = (engineType = 'whatsapp-web.js') =>
     rtl.render(

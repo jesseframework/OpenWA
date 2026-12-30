@@ -26,6 +26,7 @@ export class AuthValidateController {
     role?: string;
     engineType?: string;
     scoped?: boolean;
+    tenant?: boolean;
   } {
     // This route is behind the global API-key guard, so only a validated key reaches this handler
     // (a missing/invalid key 401s first). The guard has already verified the key — including its
@@ -40,11 +41,19 @@ export class AuthValidateController {
     // The engine rides along because GET /infra/engines/current is admin-only, and the dashboard needs
     // it for every role that can post a status or read channels. `scoped` lets it skip the routes that
     // refuse a session-scoped key (@RequireUnscopedKey) instead of sending reads the guard rejects.
+    //
+    // `scoped` is the EFFECTIVE scope: a tenant key resolves to its tenant's sessions (or the nil-UUID
+    // sentinel when it has none), so it reads as scoped and the dashboard rightly skips the unscoped-only
+    // routes for it. But a tenant key is NOT session-locked for creation/management — @TenantSelfManage
+    // admits it, gating only on a key's RAW (explicit) allowedSessions. `tenant` carries that distinction
+    // so the dashboard can let a tenant key create and manage its own sessions even though it reads as
+    // scoped. A genuinely session-scoped key (explicit allowedSessions, no tenant) stays confined.
     return {
       valid: true,
       role: apiKey.role,
       engineType: this.engineFactory.getCurrentEngine(),
       scoped: (apiKey.allowedSessions?.length ?? 0) > 0,
+      tenant: !!apiKey.tenantId,
     };
   }
 }

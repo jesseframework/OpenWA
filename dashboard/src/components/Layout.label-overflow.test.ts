@@ -105,6 +105,8 @@ function renderSidebar(): HTMLElement {
     setEngineType: () => undefined,
     scoped: false,
     setScoped: () => undefined,
+    tenant: false,
+    setTenant: () => undefined,
   };
   return rtl.render(
     createElement(

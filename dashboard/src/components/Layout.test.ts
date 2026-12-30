@@ -52,6 +52,8 @@ function renderLayout(
     setEngineType: () => undefined,
     scoped,
     setScoped: () => undefined,
+    tenant: false,
+    setTenant: () => undefined,
   };
   return rtl.render(
     createElement(

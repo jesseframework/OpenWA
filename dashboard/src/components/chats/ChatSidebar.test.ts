@@ -63,6 +63,8 @@ function sidebarElement(
     setEngineType: () => undefined,
     scoped: false,
     setScoped: () => undefined,
+    tenant: false,
+    setTenant: () => undefined,
   };
   const query = { isLoading: false, error: null, data: channels.all } as unknown as UseQueryResult<Channel[], Error>;
   return createElement(

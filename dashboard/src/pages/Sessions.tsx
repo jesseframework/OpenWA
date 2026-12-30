@@ -109,10 +109,13 @@ export function Sessions() {
   const { t } = useTranslation();
   useDocumentTitle(t('sessions.title'));
   const toast = useToast();
-  const { canWrite, isAdmin, scoped } = useRole();
-  // Creating a session and changing its proxy are refused for any session-scoped key, whatever its role.
-  const canCreate = canWrite && !scoped;
-  const canEditProxy = isAdmin && !scoped;
+  const { canWrite, isAdmin, scoped, tenant } = useRole();
+  // Creating a session and changing its proxy are refused for a genuinely session-scoped key (explicit
+  // allowedSessions), whatever its role. A TENANT key reads as scoped (it resolves to its tenant's
+  // sessions) but is NOT session-locked: the backend's @TenantSelfManage lets it create and manage its
+  // OWN tenant's sessions, so it keeps these actions. `tenant` carries that distinction from validate.
+  const canCreate = canWrite && (!scoped || tenant);
+  const canEditProxy = isAdmin && (!scoped || tenant);
   const queryClient = useQueryClient();
   const [sessions, setSessions] = useState<Session[]>([]);
   const [loading, setLoading] = useState(true);

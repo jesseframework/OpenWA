@@ -1355,6 +1355,8 @@ class AuthValidateResponse(_AuthValidateRequired, total=False):
     role: Literal["admin", "operator", "viewer"]
     engineType: str
     scoped: bool
+    # Whether the key is tenant-confined; a tenant key reads as scoped but may still manage its own sessions.
+    tenant: bool
 
 
 # ── Template ──────────────────────────────────────────────────────

@@ -65,6 +65,8 @@ async function openDialog() {
     setEngineType: () => undefined,
     scoped: false,
     setScoped: () => undefined,
+    tenant: false,
+    setTenant: () => undefined,
   };
   rtl.render(
     createElement(

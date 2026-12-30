@@ -14,4 +14,12 @@ export interface RoleContextType {
   /** Whether the key is restricted to selected sessions, so the cross-session routes refuse it. */
   scoped: boolean;
   setScoped: (scoped: boolean) => void;
+  /**
+   * Whether the key is tenant-confined. A tenant key reads as `scoped` (it resolves to its tenant's
+   * sessions) but may still create and manage its OWN sessions, so the UI uses this to keep session
+   * creation/management available to tenant operators and admins. A genuinely session-scoped key
+   * (explicit allowedSessions, no tenant) has this false and stays confined.
+   */
+  tenant: boolean;
+  setTenant: (tenant: boolean) => void;
 }
