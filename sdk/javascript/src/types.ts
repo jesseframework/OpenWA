@@ -1382,6 +1382,8 @@ export interface AuthValidateResponse {
   role?: 'admin' | 'operator' | 'viewer';
   engineType?: string;
   scoped?: boolean;
+  /** Whether the key is tenant-confined; a tenant key reads as scoped but may still manage its own sessions. */
+  tenant?: boolean;
 }
 
 // ── Template ──────────────────────────────────────────────────────

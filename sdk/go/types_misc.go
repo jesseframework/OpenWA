@@ -25,13 +25,15 @@ type HealthReadyResponse struct {
 // ── Auth ─────────────────────────────────────────────────
 
 // AuthValidateResponse reports whether the API key is valid, its role, the
-// engine the gateway runs, and whether the key is restricted to selected
-// sessions.
+// engine the gateway runs, whether the key is restricted to selected
+// sessions, and whether it is tenant-confined (a tenant key reads as scoped
+// but may still manage its own sessions).
 type AuthValidateResponse struct {
 	Valid      bool   `json:"valid"`
 	Role       string `json:"role,omitempty"`
 	EngineType string `json:"engineType,omitempty"`
 	Scoped     bool   `json:"scoped,omitempty"`
+	Tenant     bool   `json:"tenant,omitempty"`
 }
 
 // ── Template ───────────────────────────────────────────
