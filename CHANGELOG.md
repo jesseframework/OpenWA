@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.35.0] - 2026-12-30
+
+### Fixed
+
+- Multi-tenancy: a tenant signing in to the dashboard via "Sign in with WorkHub" can now create and manage its own sessions. `POST /auth/validate` adds a `tenant` field (`true` when the key belongs to a tenant); the dashboard uses it to keep the "New Session" button and proxy editing available to a tenant key. A tenant key resolves to its tenant's sessions and so still reports `scoped: true` (it continues to skip the cross-session, unscoped-only routes), but it is not session-locked — `@TenantSelfManage` already admits it to session creation and management, gating only on a key's explicit `allowedSessions`. A genuinely session-scoped key (explicit `allowedSessions`, no tenant) is unchanged and stays confined. The JavaScript, Python, Go and Java SDKs' `AuthValidateResponse` carry the new `tenant` field.
+
 ## [0.34.0] - 2026-11-23
 
 ### Added
