@@ -53,6 +53,19 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // Whether the signed-in key is tenant-confined. A tenant key reads as scoped but may still manage
+  // its own sessions, so it is kept beside `scoped` to keep session creation/management available.
+  const [tenant, setTenantState] = useState(() => sessionStorage.getItem('openwa_key_tenant') === 'true');
+
+  const setTenant = useCallback((newTenant: boolean) => {
+    setTenantState(newTenant);
+    if (newTenant) {
+      sessionStorage.setItem('openwa_key_tenant', 'true');
+    } else {
+      sessionStorage.removeItem('openwa_key_tenant');
+    }
+  }, []);
+
   const value: RoleContextType = {
     role,
     setRole,
@@ -64,6 +77,8 @@ export function RoleProvider({ children }: { children: ReactNode }) {
     setEngineType,
     scoped,
     setScoped,
+    tenant,
+    setTenant,
   };
 
   return <RoleContext.Provider value={value}>{children}</RoleContext.Provider>;

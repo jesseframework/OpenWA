@@ -70,9 +70,9 @@ function AppContent() {
       return false;
     }
   });
-  const { setRole, role, setEngineType, setScoped, scoped } = useRole();
+  const { setRole, role, setEngineType, setScoped, scoped, setTenant } = useRole();
 
-  const handleLogin = (key: string, validatedRole?: string, engineType?: string, scoped = false) => {
+  const handleLogin = (key: string, validatedRole?: string, engineType?: string, scoped = false, tenant = false) => {
     setApiKey(key);
     sessionStorage.setItem('openwa_api_key', key);
 
@@ -82,6 +82,7 @@ function AppContent() {
     setRole(isUserRole(validatedRole) ? validatedRole : 'viewer');
     setEngineType(engineType ?? null);
     setScoped(scoped);
+    setTenant(tenant);
 
     setIsAuthenticated(true);
   };
@@ -92,12 +93,13 @@ function AppContent() {
     setRole(null);
     setEngineType(null);
     setScoped(false);
+    setTenant(false);
     sessionStorage.removeItem('openwa_api_key');
     // Wipe the React Query cache too: it is keyed by resource, not actor, so without a full
     // clear a logout → login in the same tab with a different key/scope shows the previous
     // actor's sessions/messages/apiKeys/audit rows.
     clearActorState(queryClient);
-  }, [setRole, setEngineType, setScoped]);
+  }, [setRole, setEngineType, setScoped, setTenant]);
 
   // Re-validate and refresh the role on mount if already authenticated
   useEffect(() => {
@@ -118,6 +120,7 @@ function AppContent() {
         } else if (decision.action === 'role') {
           setRole(decision.role);
           setScoped(decision.scoped);
+          setTenant(decision.tenant);
           if (decision.engineType) setEngineType(decision.engineType);
         }
       })
@@ -125,7 +128,7 @@ function AppContent() {
         // Network failure (API unreachable): keep the cached role so a transient outage at
         // page load doesn't eject the user — an explicit 401/403 above still logs out.
       });
-  }, [savedKey, setRole, setEngineType, setScoped, handleLogout]);
+  }, [savedKey, setRole, setEngineType, setScoped, setTenant, handleLogout]);
 
   // Redeem a "Sign in with WorkHub" handoff: the callback redirected the browser back to the SPA with
   // ?workhub=<one-time id>. POST it to /connect/claim for the minted key, validate it to learn the
@@ -154,7 +157,7 @@ function AppContent() {
               method: 'POST',
               headers: { 'X-API-Key': apiKey },
             });
-            const data: { role?: string; engineType?: unknown; scoped?: unknown } = v.ok
+            const data: { role?: string; engineType?: unknown; scoped?: unknown; tenant?: unknown } = v.ok
               ? await v.json().catch(() => ({}))
               : {};
             if (!alive) return;
@@ -163,6 +166,7 @@ function AppContent() {
               data.role,
               typeof data.engineType === 'string' ? data.engineType : undefined,
               data.scoped === true,
+              data.tenant === true,
             );
             return;
           }

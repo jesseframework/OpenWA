@@ -45,6 +45,7 @@ test('startup validation: ok + role refreshes the cached role from the server', 
     action: 'role',
     role: 'viewer',
     scoped: false,
+    tenant: false,
   });
 });
 
@@ -53,6 +54,7 @@ test('startup validation: ok + role also carries the engine the server reports',
     action: 'role',
     role: 'operator',
     scoped: false,
+    tenant: false,
     engineType: 'baileys',
   });
 });
@@ -62,12 +64,31 @@ test('startup validation: ok + role carries whether the key is session-scoped', 
     action: 'role',
     role: 'admin',
     scoped: true,
+    tenant: false,
   });
   // Anything but a literal true is unscoped.
   assert.deepEqual(resolveStartupValidation(200, { valid: true, role: 'admin', scoped: 'yes' }), {
     action: 'role',
     role: 'admin',
     scoped: false,
+    tenant: false,
+  });
+});
+
+test('startup validation: ok + role carries whether the key is tenant-confined', () => {
+  // A tenant key reads as scoped but tenant:true keeps session creation/management available to it.
+  assert.deepEqual(resolveStartupValidation(200, { valid: true, role: 'operator', scoped: true, tenant: true }), {
+    action: 'role',
+    role: 'operator',
+    scoped: true,
+    tenant: true,
+  });
+  // Anything but a literal true is not tenant-confined.
+  assert.deepEqual(resolveStartupValidation(200, { valid: true, role: 'operator', tenant: 'yes' }), {
+    action: 'role',
+    role: 'operator',
+    scoped: false,
+    tenant: false,
   });
 });
 

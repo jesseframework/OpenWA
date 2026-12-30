@@ -26,6 +26,8 @@ function layoutTree(beside?: ReactNode) {
     setEngineType: () => undefined,
     scoped: false,
     setScoped: () => undefined,
+    tenant: false,
+    setTenant: () => undefined,
   };
   return createElement(
     Fragment,

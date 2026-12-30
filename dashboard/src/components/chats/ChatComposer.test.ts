@@ -71,6 +71,8 @@ before(async () => {
     setEngineType: () => undefined,
     scoped: false,
     setScoped: () => undefined,
+    tenant: false,
+    setTenant: () => undefined,
   };
   wrap = children =>
     createElement(
